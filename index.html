@@ -6,12 +6,20 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <link rel="icon" type="image/ico" href="images/favicon.ico" type="image/x-icon" />
+    <!-- Runs before the page renders so dark mode doesn't flash white first. -->
+    <script>
+        document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") ||
+            (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+    </script>
 
-    <link href="https://fonts.googleapis.com/css?family=Raleway" rel="stylesheet" />
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400&display=swap" rel="stylesheet" />
     <link rel="stylesheet" type="text/css" href="css/swagalldayerryday.css" />
-    <script type="text/javascript">
-        window.onload = function () {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
             var techWords = [
                 "kubectl scale",
                 "nomad minion",
@@ -21,85 +29,65 @@
                 "go mod tidy",
                 "cargo init",
             ];
+            document.getElementById("tech_name").innerText =
+                techWords[Math.floor(Math.random() * techWords.length)];
 
-            var rnd = Math.ceil(Math.random() * techWords.length - 1);
-
-            document.getElementById("tech_name").innerText = techWords[rnd];
-        };
-    </script>
-    <script type="text/javascript">
-        function switchTheme() {
-            var currentTheme = document.documentElement.getAttribute("data-theme");
-            var targetTheme = "light";
-
-            if (currentTheme === "light") {
-                targetTheme = "dark";
-            }
-
-            document.documentElement.setAttribute('data-theme', targetTheme)
-            document.querySelectorAll("a").forEach(x => x.setAttribute('data-theme', targetTheme));
-            localStorage.setItem('theme', targetTheme);
-        }
-
-        document.addEventListener("DOMContentLoaded", function (event) {
             var toggle = document.getElementById("theme-toggle");
-
-            var storedTheme = localStorage.getItem('theme') || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-            if (storedTheme) {
-                document.documentElement.setAttribute('data-theme', storedTheme);
-                document.querySelectorAll("a").forEach(x => x.setAttribute('data-theme', storedTheme));
-            }
+            toggle.checked = document.documentElement.getAttribute("data-theme") === "dark";
+            toggle.addEventListener("change", function () {
+                var theme = toggle.checked ? "dark" : "light";
+                document.documentElement.setAttribute("data-theme", theme);
+                localStorage.setItem("theme", theme);
+            });
         });
     </script>
 </head>
 
 <body>
     <label class="switch">
-        <input id="theme-toggle" type="checkbox" onclick="switchTheme()">
+        <input id="theme-toggle" type="checkbox" aria-label="Dark mode">
         <span class="slider"></span>
     </label>
 
     <div class="header">
         <h1>
-            <img class="icon mainlogo" src="images/sun.svg" /><br />Clint J
+            <img class="icon mainlogo" src="images/sun-amber.svg" alt="" /><br />Clint J
             Edwards
         </h1>
     </div>
     <p>
         I like simple, minimalistic ideas that lead to robust solutions, I'm training for my pilot's license,
-        I practice <a href="https://masterskya.com/">jiu-jitsu</a>, play <a href="#">softball</a>, and
-        <a href="#">occasionally lift weights</a>.
+        I practice <a href="https://masterskya.com/">jiu-jitsu</a>, play softball, and
+        occasionally lift weights.
 
         <br /><br />
 
         Currently writing software for
         my consulting company <a href="https://orreri.dev/">Orreri</a>.
-        Supporting the robot uprising one '<a id="tech_name">git push -f</a>'
+        Supporting the robot uprising one '<span id="tech_name" class="highlight">git push -f</span>'
         at a time.
         <br /><br />
         <i>Based in Brooklyn, NY.</i>
     </p>
 
+    <p class="list-title">Find me around the web:</p>
     <ul>
-        Find me around the web:
-        <br /><br />
-        <li class="indent"><a href="https://github.com/clintjedwards">Github</a></li>
+        <li class="indent"><a href="https://github.com/clintjedwards">GitHub</a></li>
         <li class="indent">
-            <a href="https://www.linkedin.com/in/clintjedwards">Linkedin</a>
+            <a href="https://www.linkedin.com/in/clintjedwards">LinkedIn</a>
         </li>
         <li class="indent"><a href="https://keybase.io/cje3295">Keybase</a></li>
         <li class="indent"><a href="https://orreri.dev/">Contracting</a></li>
     </ul>
 
+    <p class="list-title">Some of my passion projects and writing:</p>
     <ul>
-        Some of my passion projects and writing:
-        <br /><br />
         <li class="indent">
             [Project] ╌
             <a href="https://astra.orreri.dev">Astra: Infrastructure Toolkit</a>
         </li>
-        <li class="indent">[Project] ╌ <a href="https:/gofer.clintjedwards.com">Gofer: A take on CI/CD tooling</a></li>
-        <li class="indent">[Paper] &nbsp ╌ <a href="https://gofer.clintjedwards.com/docs/rfd.pdf">Gofer RFD: Gofer and the Barrel of Cod</a></li>
+        <li class="indent">[Project] ╌ <a href="https://gofer.clintjedwards.com">Gofer: A take on CI/CD tooling</a></li>
+        <li class="indent">[Paper] &nbsp; ╌ <a href="https://gofer.clintjedwards.com/docs/rfd.pdf">Gofer RFD: Gofer and the Barrel of Cod</a></li>
         <li class="indent">
             [Project] ╌
             <a href="https://github.com/clintjedwards/hclvet">HCL vet: A pluggable linter for HCL files</a>
